@@ -6,43 +6,43 @@ import SplashScreen from '../screens/SplashScreen';
 import GameScreen from '../screens/GameScreen';
 import LevelScreen from '../screens/LevelScreen';
 import HomeScreen from '../screens/HomeScreen';
-import { SoundProvider } from './SoundContext';
+import {SoundProvider} from './SoundContext';
 
 const Stack = createNativeStackNavigator();
 
 const Navigation = () => {
   return (
     <SoundProvider>
-    <NavigationContainer ref={navigationRef}>
-      <Stack.Navigator
-        screenOptions={{
-          headerShown: false,
-        }}
-        initialRouteName="SplashScreen">
-        <Stack.Screen name="SplashScreen" component={SplashScreen} />
-        <Stack.Screen
-          name="HomeScreen"
-          options={{
-            animation: 'fade',
+      <NavigationContainer ref={navigationRef}>
+        <Stack.Navigator
+          screenOptions={{
+            headerShown: false,
           }}
-          component={HomeScreen}
-        />
-        <Stack.Screen
-          name="LevelScreen"
-          options={{
-            animation: 'fade',
-          }}
-          component={LevelScreen}
-        />
-        <Stack.Screen
-          name="GameScreen"
-          options={{
-            animation: 'fade',
-          }}
-          component={GameScreen}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+          initialRouteName="SplashScreen">
+          <Stack.Screen name="SplashScreen" component={SplashScreen} />
+          <Stack.Screen
+            name="HomeScreen"
+            options={{
+              animation: 'fade',
+            }}
+            component={HomeScreen}
+          />
+          <Stack.Screen
+            name="LevelScreen"
+            options={{
+              animation: 'fade',
+            }}
+            component={LevelScreen}
+          />
+          <Stack.Screen
+            name="GameScreen"
+            options={{
+              animation: 'fade',
+            }}
+            component={GameScreen}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
     </SoundProvider>
   );
 };

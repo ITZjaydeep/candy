@@ -7,18 +7,18 @@ import ScalePress from '../components/ui/ScalePress';
 import {goBack, navigate} from '../utils/NavigationUtil';
 import {useLevelStore} from '../state/useLevelStore';
 import {FC} from 'react';
-import { gameLevels } from '../utils/data';
+import {gameLevels} from '../utils/data';
 
 const LevelScreen: FC = () => {
   const {levels} = useLevelStore();
 
-  const levelPressHandler = (id:string)=>{
-    const levelKey = `level${id}` as keyof GameLevels
-    const level = gameLevels[levelKey]
-    navigate('GameScreen',{
-      level: {...level, id: id}
-    })
-  }
+  const levelPressHandler = (id: string) => {
+    const levelKey = `level${id}` as keyof GameLevels;
+    const level = gameLevels[levelKey];
+    navigate('GameScreen', {
+      level: {...level, id: id},
+    });
+  };
 
   const renderItem = ({item}: any) => {
     const opacity = item?.unlocked ? 1 : 0.5;
@@ -28,7 +28,7 @@ const LevelScreen: FC = () => {
         style={levelStyles.levelItem}
         onPress={() => {
           if (item?.unlocked) {
-            levelPressHandler(item?.id)
+            levelPressHandler(item?.id);
           }
         }}>
         <View style={{opacity}}>

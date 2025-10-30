@@ -9,7 +9,8 @@
     "start": "react-native start",
     "link-fonts": "npx react-native-asset",
     "test": "jest",
-    "create-apk": "cd android && gradlew.bat assembleRelease"
+    "create-apk": "cd android && gradlew.bat assembleRelease",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\""
   },
   "dependencies": {
     "@react-navigation/native": "^7.0.15",

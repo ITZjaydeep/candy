@@ -1,7 +1,14 @@
-import {View, Text, StyleSheet, SafeAreaView, Image, ImageBackground} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  Image,
+  ImageBackground,
+} from 'react-native';
 import React, {FC} from 'react';
 import {FONTS, formatTime, screenHeight} from '../../utils/Constants';
-import { RFValue } from 'react-native-responsive-fontsize';
+import {RFValue} from 'react-native-responsive-fontsize';
 
 const GameHeader: FC<{
   totalCount: number;
@@ -11,27 +18,35 @@ const GameHeader: FC<{
   return (
     <View style={styles.container}>
       <SafeAreaView />
-      <Image style={styles.img} source={require('../../assets/icons/hangrope.png')} />
-      <ImageBackground style={styles.line} source={require('../../assets/images/lines.jpg')} >
-      <View style={styles.subContainer}>
-        <View style={styles.textContainer}>
+      <Image
+        style={styles.img}
+        source={require('../../assets/icons/hangrope.png')}
+      />
+      <ImageBackground
+        style={styles.line}
+        source={require('../../assets/images/lines.jpg')}>
+        <View style={styles.subContainer}>
+          <View style={styles.textContainer}>
             <Text style={styles.candiesText}>
-                {""} 🍭 {collectedCandies} /
-                <Text style={styles.totalCandiesText}> {totalCount} </Text>
+              {''} 🍭 {collectedCandies} /
+              <Text style={styles.totalCandiesText}> {totalCount} </Text>
             </Text>
+          </View>
+          <View style={styles.textContainer}>
+            <Text style={styles.timerText}>
+              ⏱️{''}
+              {formatTime(time)}{' '}
+            </Text>
+          </View>
         </View>
-        <View style={styles.textContainer}>
-            <Text style={styles.timerText}>⏱️{""}{formatTime(time)} </Text>
-        </View>
-      </View>
-        </ImageBackground> 
+      </ImageBackground>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    height: screenHeight * 0.20,
+    height: screenHeight * 0.2,
     width: '100%',
   },
   img: {
@@ -43,13 +58,13 @@ const styles = StyleSheet.create({
     top: -RFValue(0),
     alignSelf: 'center',
   },
-  line:{
+  line: {
     padding: 5,
     borderRadius: 10,
     resizeMode: 'contain',
     overflow: 'hidden',
     margin: RFValue(10),
-    marginTop: RFValue(80)
+    marginTop: RFValue(80),
   },
   subContainer: {
     backgroundColor: '#EDC1B9',
@@ -59,7 +74,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4},
+    shadowOffset: {width: 0, height: 4},
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 4,
@@ -83,7 +98,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Lily,
     color: '#3A0E4C',
   },
-  timeContainer: { 
+  timeContainer: {
     alignItems: 'center',
     backgroundColor: '#c2978f',
     padding: 10,

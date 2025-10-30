@@ -1,6 +1,6 @@
-import { FC, ReactNode, useRef } from "react";
-import { Animated, TouchableOpacity, ViewStyle } from "react-native";
-import { playSound } from "../../utils/SoundUtility";
+import {FC, ReactNode, useRef} from 'react';
+import {Animated, TouchableOpacity, ViewStyle} from 'react-native';
+import {playSound} from '../../utils/SoundUtility';
 
 interface ScalePressProps {
   onPress?: () => void;
@@ -8,11 +8,11 @@ interface ScalePressProps {
   style?: ViewStyle;
 }
 
-const ScalePress: FC<ScalePressProps> = ({ style, onPress, children }) => {
+const ScalePress: FC<ScalePressProps> = ({style, onPress, children}) => {
   const scaleValue = useRef(new Animated.Value(1)).current;
 
   const onPressIn = () => {
-    playSound("ui");
+    playSound('ui');
     Animated.spring(scaleValue, {
       toValue: 0.92,
       useNativeDriver: true,
@@ -32,9 +32,9 @@ const ScalePress: FC<ScalePressProps> = ({ style, onPress, children }) => {
       onPressIn={onPressIn}
       onPressOut={onPressOut}
       activeOpacity={1}
-      style={style}
-    >
-      <Animated.View style={[{ transform: [{ scale: scaleValue }], width: "100%" }, style]}>
+      style={style}>
+      <Animated.View
+        style={[{transform: [{scale: scaleValue}], width: '100%'}, style]}>
         {children}
       </Animated.View>
     </TouchableOpacity>

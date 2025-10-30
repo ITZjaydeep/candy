@@ -1,4 +1,11 @@
-import {Alert, Animated, ImageBackground, StyleSheet, Text, View} from 'react-native';
+import {
+  Alert,
+  Animated,
+  ImageBackground,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import {commonStyles} from '../styles/commonStyles';
 import GameHeader from '../components/game/GameHeader';
@@ -6,13 +13,13 @@ import {useRoute} from '@react-navigation/native';
 import {useSound} from '../navigation/SoundContext';
 import GameFooter from '../components/game/GameFooter';
 import GameTile from '../components/game/GameTile';
-import { useLevelStore } from '../state/useLevelStore';
-import { goBack } from '../utils/NavigationUtil';
+import {useLevelStore} from '../state/useLevelStore';
+import {goBack} from '../utils/NavigationUtil';
 import LottieView from 'lottie-react-native';
-import { screenWidth } from '../utils/Constants';
+import {screenWidth} from '../utils/Constants';
 
 export default function GameScreen() {
-  const route = useRoute()
+  const route = useRoute();
   const item = route?.params as any;
   const {playSound} = useSound();
   const [gridData, setGridData] = useState<any>(null);
@@ -20,46 +27,46 @@ export default function GameScreen() {
   const [time, setTimer] = useState<any>(null);
   const [collectedCandies, setCollectedCandies] = useState<number>(0);
 
-  const [showAnimation, setShowAnimation] = useState<boolean>(false)
-  const [firstAnimation, setFirstAnimation] = useState<boolean>(false)
-  const {completeLevel, unlockLevel} = useLevelStore()
+  const [showAnimation, setShowAnimation] = useState<boolean>(false);
+  const [firstAnimation, setFirstAnimation] = useState<boolean>(false);
+  const {completeLevel, unlockLevel} = useLevelStore();
 
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    if(item?.level){
+    if (item?.level) {
       setGridData(item?.level?.grid);
-      setTotalCount(item?.level?.pass)
-      setTimer(item?.level?.time)
+      setTotalCount(item?.level?.pass);
+      setTimer(item?.level?.time);
     }
   }, []);
 
-  useEffect(()=>{
-    if(time===0){
-      handleGameOver()
+  useEffect(() => {
+    if (time === 0) {
+      handleGameOver();
     }
-  },[time])
+  }, [time]);
 
-  const handleGameOver=()=>{
-    if(collectedCandies>=totalCount){
-      completeLevel(item?.level?.id,collectedCandies)
-      unlockLevel(item?.level?.id+1);
-      Alert.alert("Congratulations!", 'Level Completed!',[
+  const handleGameOver = () => {
+    if (collectedCandies >= totalCount) {
+      completeLevel(item?.level?.id, collectedCandies);
+      unlockLevel(item?.level?.id + 1);
+      Alert.alert('Congratulations!', 'Level Completed!', [
         {
-          text: "Next Level",
-          onPress:()=>goBack(),
-        }
-      ])
-    }else{
-      Alert.alert('Game over', 'You did not collect enough candies.',[
+          text: 'Next Level',
+          onPress: () => goBack(),
+        },
+      ]);
+    } else {
+      Alert.alert('Game over', 'You did not collect enough candies.', [
         {
           text: `Ops! I will win next time`,
-          onPress:()=>goBack(),
-        }
+          onPress: () => goBack(),
+        },
       ]);
     }
-  }
+  };
 
   useEffect(() => {
     if (time && time > 0) {
@@ -92,33 +99,34 @@ export default function GameScreen() {
           Animated.timing(fadeAnim, {
             toValue: 1,
             duration: 800,
-            useNativeDriver: true
+            useNativeDriver: true,
           }),
           Animated.timing(scaleAnim, {
             toValue: 1.2,
             duration: 800,
-            useNativeDriver: true
+            useNativeDriver: true,
           }),
         ]),
         Animated.parallel([
           Animated.timing(fadeAnim, {
             toValue: 0.8,
             duration: 800,
-            useNativeDriver: true
+            useNativeDriver: true,
           }),
           Animated.timing(scaleAnim, {
             toValue: 1,
             duration: 800,
-            useNativeDriver: true
+            useNativeDriver: true,
           }),
         ]),
-      ]),{
-        iterations: 2
-      }
-    ).start(()=>{
-      setFirstAnimation(true)
-      setShowAnimation(false)
-    })
+      ]),
+      {
+        iterations: 2,
+      },
+    ).start(() => {
+      setFirstAnimation(true);
+      setShowAnimation(false);
+    });
   };
 
   return (
@@ -130,56 +138,53 @@ export default function GameScreen() {
         collectedCandies={collectedCandies}
         time={time}
       />
-      {
-        gridData && (
-          <GameTile
+      {gridData && (
+        <GameTile
           data={gridData}
           setData={setGridData}
           setCollectedCandies={setCollectedCandies}
-          />
-        )
-      }
-      {
-        showAnimation && (
-          <>
+        />
+      )}
+      {showAnimation && (
+        <>
           <Animated.Image
-          source={require('../assets/text/t2.png')}
-          style={[styles.centerImage,
-            {
-              opacity: fadeAnim,
-              transform: [{scale: scaleAnim}]
-            }
-          ]}
+            source={require('../assets/text/t2.png')}
+            style={[
+              styles.centerImage,
+              {
+                opacity: fadeAnim,
+                transform: [{scale: scaleAnim}],
+              },
+            ]}
           />
           <LottieView
-          source={require('../assets/animations/confetti_2.json')}
-          style={styles.lottie}
-          autoPlay
-          loop
+            source={require('../assets/animations/confetti_2.json')}
+            style={styles.lottie}
+            autoPlay
+            loop
           />
-          </>
-        )
-      }
+        </>
+      )}
       <GameFooter />
     </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  centerImage:{
+  centerImage: {
     position: 'absolute',
     width: screenWidth * 0.8,
     height: 180,
     resizeMode: 'contain',
     alignContent: 'center',
-    top: '15%'
+    top: '15%',
   },
-  lottie:{
+  lottie: {
     position: 'absolute',
     width: screenWidth * 0.8,
     height: 180,
     resizeMode: 'contain',
     alignContent: 'center',
-    top: '10%'
+    top: '10%',
   },
 });

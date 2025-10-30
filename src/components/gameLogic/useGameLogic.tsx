@@ -3,17 +3,23 @@ import {Animated} from 'react-native';
 import {State} from 'react-native-gesture-handler';
 import {playSound} from '../../utils/SoundUtility';
 import {RFPercentage} from 'react-native-responsive-fontsize';
-import { checkForMatches, clearMatches, fillRandomCandies, handleShuffleAndClear, hasPossibleMoves, shiftDown } from './gridUtils';
+import {
+  checkForMatches,
+  clearMatches,
+  fillRandomCandies,
+  handleShuffleAndClear,
+  hasPossibleMoves,
+  shiftDown,
+} from './gridUtils';
 
 const useGameLogic = (data: any[][], setData: (data: any) => any) => {
   // Initialize animated values for each tile in the grid
   const animatedValues = useRef(
     data?.map(row =>
-      row.map(
-        tile =>
-          tile === null
-            ? null
-            : {x: new Animated.Value(0), y: new Animated.Value(0)},
+      row.map(tile =>
+        tile === null
+          ? null
+          : {x: new Animated.Value(0), y: new Animated.Value(0)},
       ),
     ),
   ).current;
@@ -34,7 +40,7 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
     if (direction === 'down') targetRow += 1;
     if (direction === 'left') targetCol -= 1;
     if (direction === 'right') targetCol += 1;
-    
+
     // Check bounds and skip null tiles
     if (
       targetRow >= 0 &&
@@ -72,7 +78,7 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
           useNativeDriver: true,
         },
       );
-      
+
       const sourceTileAnimationY = Animated.timing(
         animatedValues[rowIndex][colIndex]!.y,
         {
@@ -109,7 +115,7 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
             newGrid = await fillRandomCandies(newGrid);
             matches = await checkForMatches(newGrid);
           }
-          
+
           // Reset the animations
           animatedValues[rowIndex][colIndex]!.x.setValue(0);
           animatedValues[rowIndex][colIndex]!.y.setValue(0);
@@ -118,7 +124,7 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
 
           // Update the game state
           setData(newGrid);
-          
+
           // Check if there are possible moves
           const hasMoves = await hasPossibleMoves(newGrid);
           if (!hasMoves) {
@@ -134,9 +140,11 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
             }
             setData(newGrid);
           }
-          
+
           // Update the collected candies count
-          setCollectedCandies((prevCount:number) => prevCount + totalClearedCandies);
+          setCollectedCandies(
+            (prevCount: number) => prevCount + totalClearedCandies,
+          );
         } else {
           // If no matches, reset the animations and data
           animatedValues[rowIndex][colIndex]!.x.setValue(0);
@@ -160,7 +168,7 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
     if (data[rowIndex][colIndex] === null) {
       return;
     }
-    
+
     // Process the gesture when it ends
     if (state === State.END) {
       // Extract the translation values from the event
