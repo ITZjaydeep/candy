@@ -36,10 +36,18 @@ const useGameLogic = (data: any[][], setData: (data: any) => any) => {
     let targetCol = colIndex;
 
     // Calculate target position based on swipe direction
-    if (direction === 'up') targetRow -= 1;
-    if (direction === 'down') targetRow += 1;
-    if (direction === 'left') targetCol -= 1;
-    if (direction === 'right') targetCol += 1;
+    if (direction === 'up') {
+      targetRow -= 1;
+    }
+    if (direction === 'down') {
+      targetRow += 1;
+    }
+    if (direction === 'left') {
+      targetCol -= 1;
+    }
+    if (direction === 'right') {
+      targetCol += 1;
+    }
 
     // Check bounds and skip null tiles
     if (

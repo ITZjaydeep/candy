@@ -1,11 +1,4 @@
-import {View, Text} from 'react-native';
-import React, {
-  Children,
-  createContext,
-  ReactNode,
-  useContext,
-  useState,
-} from 'react';
+import React, {createContext, ReactNode, useContext, useState} from 'react';
 import Video from 'react-native-video';
 
 interface SoundContextProps {
@@ -65,6 +58,7 @@ const SoundProvider = ({children}: SoundProviderProps) => {
           volume={0.4}
           muted={false}
           resizeMode="cover"
+          // eslint-disable-next-line react-native/no-inline-styles
           style={{position: 'absolute', width: 0, height: 0}}
         />
       ))}

@@ -1,11 +1,11 @@
 import SoundPlayer from 'react-native-sound-player';
 
-export const playSound = (soundName: string, loop = false) => {
+export const playSound = (soundName: string) => {
   try {
     const soundPath = getSoundPath(soundName);
     SoundPlayer.playAsset(soundPath);
   } catch (e) {
-    console.log(`cannot play the sound file`, e);
+    console.log('cannot play the sound file', e);
   }
 };
 

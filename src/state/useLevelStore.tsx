@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 import {persist, createJSONStorage} from 'zustand/middleware';
-import {mmkvStorage, storage} from './storage';
+import {mmkvStorage} from './storage';
 import {initialLevelData} from '../utils/data';
 
 interface Level {
@@ -18,7 +18,7 @@ interface LevelStore {
 
 export const useLevelStore = create<LevelStore>()(
   persist(
-    (set, get) => ({
+    (set, _get) => ({
       levels: initialLevelData,
       unlockLevel: (id: number) => {
         set(state => {

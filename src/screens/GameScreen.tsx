@@ -1,11 +1,5 @@
-import {
-  Alert,
-  Animated,
-  ImageBackground,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+/* eslint-disable react-hooks/exhaustive-deps */
+import {Alert, Animated, ImageBackground, StyleSheet} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import {commonStyles} from '../styles/commonStyles';
 import GameHeader from '../components/game/GameHeader';
@@ -21,6 +15,7 @@ import {screenWidth} from '../utils/Constants';
 export default function GameScreen() {
   const route = useRoute();
   const item = route?.params as any;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const {playSound} = useSound();
   const [gridData, setGridData] = useState<any>(null);
   const [totalCount, setTotalCount] = useState<number>(0);
@@ -61,7 +56,7 @@ export default function GameScreen() {
     } else {
       Alert.alert('Game over', 'You did not collect enough candies.', [
         {
-          text: `Ops! I will win next time`,
+          text: 'Ops! I will win next time',
           onPress: () => goBack(),
         },
       ]);

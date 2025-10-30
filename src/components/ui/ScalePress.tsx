@@ -34,6 +34,7 @@ const ScalePress: FC<ScalePressProps> = ({style, onPress, children}) => {
       activeOpacity={1}
       style={style}>
       <Animated.View
+        // eslint-disable-next-line react-native/no-inline-styles
         style={[{transform: [{scale: scaleValue}], width: '100%'}, style]}>
         {children}
       </Animated.View>

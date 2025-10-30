@@ -1,4 +1,5 @@
-import {View, Text, ImageBackground, StyleSheet, Image} from 'react-native';
+/* eslint-disable react-hooks/exhaustive-deps */
+import {ImageBackground, StyleSheet, Image} from 'react-native';
 import React, {useEffect} from 'react';
 import {commonStyles} from '../styles/commonStyles';
 import {screenHeight, screenWidth} from '../utils/Constants';

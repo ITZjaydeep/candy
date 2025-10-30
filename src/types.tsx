@@ -1,6 +1,6 @@
 type Level = (number | null)[][];
 
-interface GameLevels {
+export interface GameLevels {
   [key: string]: {
     grid: Level;
     pass: number;

@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet, Animated} from 'react-native';
+import {View, StyleSheet, Animated} from 'react-native';
 import React, {FC} from 'react';
 import {screenHeight} from '../../utils/Constants';
 import {

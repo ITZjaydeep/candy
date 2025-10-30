@@ -108,7 +108,9 @@ export const hasPossibleMoves = async (grid: any[][]): Promise<boolean> => {
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      if (grid[r][c] === null) continue;
+      if (grid[r][c] === null) {
+        continue;
+      }
 
       if (c + 1 < cols && grid[r][c + 1] !== null) {
         swap(r, c, r, c + 1);
